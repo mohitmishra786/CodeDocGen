@@ -36,7 +36,7 @@ class SetupWizard:
         
         if use_ai:
             print("\nSelect your primary AI provider:")
-            providers = ['groq', 'openai', 'anthropic', 'mistral', 'azure_openai']
+            providers = ['groq', 'openai', 'anthropic', 'mistral', 'azure_openai', 'xai']
             for i, p in enumerate(providers, 1):
                 print(f"{i}. {p}")
             

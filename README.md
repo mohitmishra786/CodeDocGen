@@ -18,7 +18,7 @@ Intelligent documentation generator for Python, C++, Java, JavaScript, TypeScrip
 | Category | Tools |
 | :--- | :--- |
 | **Languages** | Python, C++, Java, JavaScript, TypeScript, Go, Rust |
-| **AI Models** | Groq, OpenAI, Anthropic, Mistral, Azure OpenAI |
+| **AI Models** | Groq, xAI Grok, OpenAI, Anthropic, Mistral, Azure OpenAI |
 | **Parsing** | AST (ast, libclang), NLTK, SpaCy |
 | **Quality** | Pytest, Black, Flake8, Mypy |
 | **IDE** | VSCode (DocGenius Extension) |
@@ -27,7 +27,7 @@ Intelligent documentation generator for Python, C++, Java, JavaScript, TypeScrip
 
 ## Features
 
-- **AI-Powered Comment Generation**: Uses Groq, OpenAI, Anthropic (Claude), Mistral, or Azure OpenAI for intelligent, context-aware documentation.
+- **AI-Powered Comment Generation**: Uses Groq, xAI Grok, OpenAI, Anthropic (Claude), Mistral, or Azure OpenAI for intelligent, context-aware documentation. xAI is not Groq: set `XAI_API_KEY` and `--ai-provider xai`. The default model is `grok-4.7` at `https://api.x.ai/v1` (docs.x.ai). Change it with `XAI_MODEL`.
 - **Smart Fallback System**: Falls back to NLTK/SpaCy-based analysis when AI is unavailable or fails.
 - **Multi-language Support**: C/C++ (using libclang), Python (using ast), Java (regex/AI), JavaScript (regex/AI), TypeScript (regex/AI), Go (regex/AI), Rust (regex/AI).
 - **Smart Function Analysis**: Analyzes function bodies to detect recursion, loops, conditionals, regex usage, API calls, and file operations.

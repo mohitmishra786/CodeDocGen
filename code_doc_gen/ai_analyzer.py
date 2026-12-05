@@ -14,7 +14,14 @@ from pathlib import Path
 
 from .models import Function, Parameter
 from .config import Config
-from .ai_providers import AIProvider, GroqProvider, OpenAIProvider, AnthropicProvider, MistralProvider
+from .ai_providers import (
+    AIProvider,
+    GroqProvider,
+    OpenAIProvider,
+    AnthropicProvider,
+    MistralProvider,
+    XAIProvider,
+)
 
 class AIAnalyzer:
     """AI-powered analyzer for generating intelligent function comments."""
@@ -43,8 +50,10 @@ class AIAnalyzer:
             'openai': ai_config.get('openai_api_key', ''),
             'azure_openai': ai_config.get('azure_openai_api_key', ''),
             'anthropic': ai_config.get('anthropic_api_key', ''),
-            'mistral': ai_config.get('mistral_api_key', '')
+            'mistral': ai_config.get('mistral_api_key', ''),
+            'xai': ai_config.get('xai_api_key', ''),
         }
+        self.xai_base_url = ai_config.get('xai_base_url') or 'https://api.x.ai/v1'
         
         # Azure specific config
         self.azure_config = {
@@ -59,7 +68,8 @@ class AIAnalyzer:
             'openai': 'gpt-4o-mini',
             'azure_openai': self.azure_config['deployment'],
             'anthropic': 'claude-3-haiku-20240307',
-            'mistral': 'mistral-small-latest'
+            'mistral': 'mistral-small-latest',
+            'xai': 'grok-4.7',
         })
         
         # Initialize providers map
@@ -90,6 +100,8 @@ class AIAnalyzer:
             provider = AnthropicProvider(key, model)
         elif name == 'mistral':
             provider = MistralProvider(key, model)
+        elif name == 'xai':
+            provider = XAIProvider(key, model, base_url=self.xai_base_url)
             
         if provider:
             self.providers[name] = provider

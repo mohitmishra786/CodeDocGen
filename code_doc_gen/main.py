@@ -185,7 +185,7 @@ Examples:
     
     parser.add_argument(
         '--ai-provider',
-        choices=['groq', 'openai', 'azure_openai', 'anthropic', 'mistral'],
+        choices=['groq', 'openai', 'azure_openai', 'anthropic', 'mistral', 'xai'],
         help='AI provider to use (requires API key)'
     )
     
@@ -223,6 +223,11 @@ Examples:
         '--mistral-api-key',
         help='Mistral API key'
     )
+
+    parser.add_argument(
+        '--xai-api-key',
+        help='xAI API key (https://console.x.ai). Not a Groq key.'
+    )
     
     parser.add_argument(
         '--clang-path',
@@ -250,7 +255,7 @@ Examples:
     # Credential Management
     parser.add_argument(
         '--set-key',
-        help='Securely store an API key for a provider (interactive prompt). Usage: --set-key [groq|openai|azure_openai|anthropic|mistral]'
+        help='Securely store an API key for a provider (interactive prompt). Usage: --set-key [groq|openai|azure_openai|anthropic|mistral|xai]'
     )
     
     # Wizard
@@ -280,8 +285,11 @@ Examples:
         if args.set_key:
             from .credential_manager import CredentialManager
             provider = args.set_key.lower()
-            if provider not in ['groq', 'openai', 'azure_openai', 'anthropic', 'mistral']:
-                print(f"Error: Unknown provider '{provider}'. Supported: groq, openai, azure_openai, anthropic, mistral")
+            if provider not in ['groq', 'openai', 'azure_openai', 'anthropic', 'mistral', 'xai']:
+                print(
+                    "Error: Unknown provider "
+                    f"'{provider}'. Supported: groq, openai, azure_openai, anthropic, mistral, xai"
+                )
                 return 1
             
             manager = CredentialManager()
@@ -306,7 +314,7 @@ Examples:
         config = Config(config_path)
         
         # Configure AI settings from command line arguments
-        if args.enable_ai or args.ai_provider or args.groq_api_key or args.openai_api_key or args.azure_openai_api_key or args.anthropic_api_key or args.mistral_api_key:
+        if args.enable_ai or args.ai_provider or args.groq_api_key or args.openai_api_key or args.azure_openai_api_key or args.anthropic_api_key or args.mistral_api_key or args.xai_api_key:
             ai_config = config.get_ai_config()
             
             if args.enable_ai:
@@ -335,6 +343,9 @@ Examples:
                 
             if args.mistral_api_key:
                 ai_config['mistral_api_key'] = args.mistral_api_key
+
+            if args.xai_api_key:
+                ai_config['xai_api_key'] = args.xai_api_key
             
             # Update config with AI settings
             config.config['ai'] = ai_config
@@ -353,7 +364,7 @@ Examples:
         scanner = RepositoryScanner(config)
         
         # Log AI configuration AFTER scanner is created
-        if args.enable_ai or args.ai_provider or args.groq_api_key or args.openai_api_key or args.anthropic_api_key or args.mistral_api_key:
+        if args.enable_ai or args.ai_provider or args.groq_api_key or args.openai_api_key or args.anthropic_api_key or args.mistral_api_key or args.xai_api_key:
             from .ai_analyzer import AIAnalyzer
             ai_analyzer = AIAnalyzer(config)
             provider_info = ai_analyzer.get_provider_info()

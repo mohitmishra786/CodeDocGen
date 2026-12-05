@@ -191,6 +191,9 @@ class Config:
             "azure_endpoint": "",  # Will be loaded from environment variable
             "azure_deployment": "gpt-4",  # Default deployment name
             "azure_api_version": "2023-05-15",
+            # xAI Grok. Not Groq. Defaults from docs.x.ai (checked 2026-12-05).
+            "xai_api_key": "",
+            "xai_base_url": "https://api.x.ai/v1",
             "max_retries": 3,
             "retry_delay": 1.0,
             "models": {
@@ -198,7 +201,8 @@ class Config:
                 "openai": ["gpt-4o-mini"],
                 "azure_openai": ["gpt-4"], # Placeholder, usually uses azure_deployment
                 "anthropic": ["claude-3-haiku-20240307"],
-                "mistral": ["mistral-small-latest"]
+                "mistral": ["mistral-small-latest"],
+                "xai": ["grok-4.7"]
             }
         }
     }
@@ -365,7 +369,8 @@ class Config:
             'openai_api_key': os.getenv('OPENAI_API_KEY'),
             'azure_openai_api_key': os.getenv('AZURE_OPENAI_API_KEY'),
             'anthropic_api_key': os.getenv('ANTHROPIC_API_KEY'),
-            'mistral_api_key': os.getenv('MISTRAL_API_KEY')
+            'mistral_api_key': os.getenv('MISTRAL_API_KEY'),
+            'xai_api_key': os.getenv('XAI_API_KEY'),
         }
         
         # 2. Try Credential Manager (Keyring) if not in env
@@ -378,7 +383,8 @@ class Config:
                 'openai_api_key': 'openai',
                 'azure_openai_api_key': 'azure_openai',
                 'anthropic_api_key': 'anthropic',
-                'mistral_api_key': 'mistral'
+                'mistral_api_key': 'mistral',
+                'xai_api_key': 'xai',
             }
             
             for config_key, provider_name in providers_map.items():
@@ -413,4 +419,16 @@ class Config:
             
         if env_keys['mistral_api_key']:
             self.config['ai']['mistral_api_key'] = env_keys['mistral_api_key']
+
+        if env_keys['xai_api_key']:
+            self.config['ai']['xai_api_key'] = env_keys['xai_api_key']
+
+        xai_base_url = os.getenv('XAI_BASE_URL')
+        if xai_base_url:
+            self.config['ai']['xai_base_url'] = xai_base_url
+
+        xai_model = os.getenv('XAI_MODEL')
+        if xai_model:
+            models = self.config['ai'].setdefault('models', {})
+            models['xai'] = [xai_model]
  

@@ -77,6 +77,9 @@ Create a `.env` file in your project folder and add:
 ```
 GROQ_API_KEY=your_groq_key_here
 OPENAI_API_KEY=your_openai_key_here
+# xAI Grok (not Groq). https://console.x.ai — default model grok-4.7
+XAI_API_KEY=your_xai_key_here
+XAI_MODEL=grok-4.7
 ```
 
 You can also pass keys via CLI flags, but `.env` is simpler.

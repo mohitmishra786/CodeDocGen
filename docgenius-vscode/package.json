@@ -85,6 +85,7 @@
             "groq",
             "openai",
             "azure_openai",
+            "xai",
             "nltk"
           ],
           "default": "nltk",

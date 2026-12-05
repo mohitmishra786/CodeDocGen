@@ -8,7 +8,8 @@ export async function configureAI() {
             { label: 'NLTK (Local, No API Key)', value: 'nltk' },
             { label: 'Groq', value: 'groq' },
             { label: 'OpenAI', value: 'openai' },
-            { label: 'Azure OpenAI', value: 'azure_openai' }
+            { label: 'Azure OpenAI', value: 'azure_openai' },
+            { label: 'xAI Grok', value: 'xai' }
         ],
         { placeHolder: 'Select AI provider' }
     );
