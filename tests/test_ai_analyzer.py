@@ -241,3 +241,40 @@ class TestAIAnalyzer:
                 assert info['available'] is True
                 assert info['groq_available'] is True
                 assert info['api_key_configured'] is True
+
+    def test_xai_defaults_and_does_not_replace_groq(self, monkeypatch):
+        """XAI_* configures Grok without changing the default provider."""
+        monkeypatch.setenv('XAI_API_KEY', 'xai-test')
+        monkeypatch.delenv('XAI_BASE_URL', raising=False)
+        monkeypatch.delenv('XAI_MODEL', raising=False)
+        cfg = Config()
+        assert cfg.config['ai']['provider'] == 'groq'
+        assert cfg.config['ai']['xai_api_key'] == 'xai-test'
+        assert cfg.config['ai']['xai_base_url'] == 'https://api.x.ai/v1'
+        assert cfg.config['ai']['models']['xai'] == ['grok-4.7']
+
+    def test_xai_posts_chat_completions_with_bearer_client(self):
+        self.config.config['ai']['enabled'] = True
+        self.config.config['ai']['provider'] = 'xai'
+        self.config.config['ai']['xai_api_key'] = 'xai-test'
+        self.config.config['ai']['xai_base_url'] = 'https://api.x.ai/v1'
+        self.config.config['ai']['fallback_providers'] = []
+        self.config.config['ai']['models']['xai'] = ['grok-4.7']
+
+        mock_client = Mock()
+        choice = Mock()
+        choice.message.content = 'from xai'
+        mock_client.chat.completions.create.return_value = Mock(choices=[choice])
+
+        with patch('code_doc_gen.ai_providers.xai.OPENAI_AVAILABLE', True):
+            with patch(
+                'code_doc_gen.ai_providers.xai.openai.OpenAI',
+                return_value=mock_client,
+            ) as ctor:
+                analyzer = AIAnalyzer(self.config)
+                text = analyzer._get_ai_response('document this')
+
+        assert text == 'from xai'
+        ctor.assert_called_once_with(api_key='xai-test', base_url='https://api.x.ai/v1')
+        kwargs = mock_client.chat.completions.create.call_args.kwargs
+        assert kwargs['model'] == 'grok-4.7'

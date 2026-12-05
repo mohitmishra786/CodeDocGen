@@ -5,7 +5,7 @@ Intelligent automatic documentation generation for multiple programming language
 ## Features
 
 - Generate documentation for Python, C/C++, Java, and JavaScript/TypeScript
-- AI-powered comment generation with multiple providers (Groq, OpenAI, Azure OpenAI)
+- AI-powered comment generation with multiple providers (Groq, xAI Grok, OpenAI, Azure OpenAI)
 - NLTK-based local analysis (no API key required)
 - Support for Azure CLI authentication (az login)
 - Diff preview before applying changes
@@ -63,6 +63,10 @@ Right-click in the editor to access DocGenius commands.
 - High quality documentation
 - Requires API key from https://platform.openai.com/account/api-keys
 
+**xAI Grok**
+- Not Groq. OpenAI-compatible API at https://api.x.ai/v1
+- Set `XAI_API_KEY`. Default model `grok-4.7` (docs.x.ai). Select provider `xai`.
+
 **Azure OpenAI**
 - Enterprise-grade AI
 - Multiple authentication methods:
@@ -73,7 +77,7 @@ Right-click in the editor to access DocGenius commands.
 ### Settings
 
 - `docgenius.ai.enabled` - Enable AI-powered documentation
-- `docgenius.ai.provider` - AI provider (nltk, groq, openai, azure_openai)
+- `docgenius.ai.provider` - AI provider (nltk, groq, openai, azure_openai, xai)
 - `docgenius.azure.authMethod` - Azure authentication method
 - `docgenius.azure.endpoint` - Azure OpenAI endpoint
 - `docgenius.azure.deploymentName` - Azure deployment name

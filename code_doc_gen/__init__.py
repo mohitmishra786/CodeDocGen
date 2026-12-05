@@ -58,14 +58,14 @@ def generate_docs(
     # Update config with kwargs
     if kwargs:
         # Handle AI settings
-        ai_args = ['enable_ai', 'ai_provider', 'groq_api_key', 'openai_api_key', 'anthropic_api_key', 'mistral_api_key']
+        ai_args = ['enable_ai', 'ai_provider', 'groq_api_key', 'openai_api_key', 'anthropic_api_key', 'mistral_api_key', 'xai_api_key']
         if any(arg in kwargs for arg in ai_args):
             ai_config = config.get_ai_config()
             if kwargs.get('enable_ai'):
                 ai_config['enabled'] = True
             if kwargs.get('ai_provider'):
                 ai_config['provider'] = kwargs.get('ai_provider')
-            for key in ['groq_api_key', 'openai_api_key', 'anthropic_api_key', 'mistral_api_key']:
+            for key in ['groq_api_key', 'openai_api_key', 'anthropic_api_key', 'mistral_api_key', 'xai_api_key']:
                 if kwargs.get(key):
                     ai_config[key] = kwargs.get(key)
             config.config['ai'] = ai_config
