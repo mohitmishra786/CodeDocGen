@@ -423,10 +423,12 @@ class Config:
         if env_keys['xai_api_key']:
             self.config['ai']['xai_api_key'] = env_keys['xai_api_key']
 
-        if os.getenv('XAI_BASE_URL'):
-            self.config['ai']['xai_base_url'] = os.getenv('XAI_BASE_URL')
+        xai_base_url = os.getenv('XAI_BASE_URL')
+        if xai_base_url:
+            self.config['ai']['xai_base_url'] = xai_base_url
 
-        if os.getenv('XAI_MODEL'):
+        xai_model = os.getenv('XAI_MODEL')
+        if xai_model:
             models = self.config['ai'].setdefault('models', {})
-            models['xai'] = [os.getenv('XAI_MODEL')]
+            models['xai'] = [xai_model]
  

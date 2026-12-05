@@ -34,7 +34,7 @@ class AnthropicProvider(AIProvider):
 
         for model in self.models:
             try:
-                response = self.client.messages.create(
+                response = self.client.messages.create(  # type: ignore[call-overload]
                     model=model,
                     messages=[
                         {
